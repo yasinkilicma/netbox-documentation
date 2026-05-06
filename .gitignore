@@ -1,0 +1,30 @@
+# OS
+.DS_Store
+*.pyc
+__pycache__/
+
+# Environment
+.env
+.env.local
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Database backups
+*.sql
+*.sql.gz
+
+# Reports
+*.html
+*.csv
+
+# Media files
+media/
+volumes/
