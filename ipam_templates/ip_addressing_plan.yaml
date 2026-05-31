@@ -1,0 +1,100 @@
+# ip_addressing_plan.yaml
+# IP addressing plan for DC-Mannheim
+# Import this into NetBox or use as planning reference.
+#
+# Structure:
+#   - Sites define physical locations
+#   - VRFs separate routing domains
+#   - Prefixes define subnets with role and VLAN assignment
+
+site: DC-Mannheim
+
+vrfs:
+  - name: GLOBAL
+    description: Default routing table
+  - name: MGMT
+    description: Out-of-band management network
+
+prefixes:
+
+  # ── Management & Infrastructure ─────────────────────────────────
+  - prefix: 192.168.1.0/24
+    vlan: 10
+    vlan_name: INFRASTRUCTURE
+    role: Infrastructure
+    description: Core network devices (routers, switches, firewalls)
+    gateway: 192.168.1.1
+    dns: 192.168.1.252
+    reserved:
+      - { ip: 192.168.1.1,   description: core-router-01 }
+      - { ip: 192.168.1.10,  description: core-switch-01 }
+      - { ip: 192.168.1.11,  description: core-switch-02 }
+      - { ip: 192.168.1.200, description: monitoring-server (Zabbix/Prometheus) }
+      - { ip: 192.168.1.252, description: dns-server }
+      - { ip: 192.168.1.253, description: ntp-server-secondary }
+      - { ip: 192.168.1.254, description: ntp-server-primary }
+
+  - prefix: 192.168.1.30/29
+    vlan: 20
+    vlan_name: SERVERS
+    role: Server Farm
+    description: Physical and virtual servers
+    gateway: 192.168.1.30
+    reserved:
+      - { ip: 192.168.1.30, description: server-01 (Ubuntu 22.04) }
+      - { ip: 192.168.1.31, description: server-02 (Debian 12) }
+      - { ip: 192.168.1.32, description: server-03 (VMware ESXi 8) }
+
+  # ── Office / Access Layer ──────────────────────────────────────────
+  - prefix: 192.168.2.0/24
+    vlan: 30
+    vlan_name: CLIENTS
+    role: User Devices
+    description: Workstations and laptops (DHCP)
+    gateway: 192.168.2.1
+    dhcp_range_start: 192.168.2.50
+    dhcp_range_end:   192.168.2.254
+    reserved:
+      - { ip: 192.168.2.1, description: access-switch-01 }
+      - { ip: 192.168.2.2, description: access-switch-02 }
+
+  - prefix: 192.168.3.0/27
+    vlan: 40
+    vlan_name: PRINTERS
+    role: Printers
+    description: Network printers and MFPs (static IPs)
+    gateway: 192.168.3.1
+
+  # ── Management (OOB) ───────────────────────────────────────────────
+  - prefix: 192.168.100.0/24
+    vlan: 100
+    vlan_name: MANAGEMENT
+    role: Management
+    vrf: MGMT
+    description: Out-of-band management (iDRAC, iLO, console servers)
+    gateway: 192.168.100.1
+    reserved:
+      - { ip: 192.168.100.10, description: server-01 iDRAC }
+      - { ip: 192.168.100.11, description: server-02 iDRAC }
+      - { ip: 192.168.100.12, description: server-03 iLO }
+      - { ip: 192.168.100.20, description: core-switch-01 mgmt }
+      - { ip: 192.168.100.21, description: core-switch-02 mgmt }
+
+  # ── VPN ───────────────────────────────────────────────────────────────────
+  - prefix: 10.10.0.0/24
+    vlan: ~
+    role: VPN
+    description: WireGuard VPN tunnel addresses for remote access
+    gateway: 10.10.0.1
+    reserved:
+      - { ip: 10.10.0.1, description: WireGuard server }
+      - { ip: 10.10.0.2, description: admin-laptop (remote) }
+      - { ip: 10.10.0.3, description: remote-server }
+
+vlans:
+  - id: 10,  name: INFRASTRUCTURE, description: Core network devices
+  - id: 20,  name: SERVERS,        description: Physical and virtual servers
+  - id: 30,  name: CLIENTS,        description: Workstations (DHCP)
+  - id: 40,  name: PRINTERS,       description: Network printers
+  - id: 100, name: MANAGEMENT,     description: OOB management (iDRAC/iLO)
+  - id: 999, name: BLACKHOLE,      description: Unused ports assigned here

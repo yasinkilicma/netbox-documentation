@@ -1,0 +1,8 @@
+name,site,rack,position,device_type,role,ip_address,serial
+core-router-01,DC-Mannheim,RACK-A01,42,Cisco ISR 4451,Router,192.168.1.1/24,FTX1234AAAA
+core-switch-01,DC-Mannheim,RACK-A01,20,Cisco Catalyst 3750,Core Switch,192.168.1.10/24,FCW1234ABCD
+core-switch-02,DC-Mannheim,RACK-B01,20,Cisco Catalyst 3750,Core Switch,192.168.1.11/24,FCW1234ABCE
+access-switch-01,DC-Mannheim,RACK-C01,1,HP ProCurve 2510G,Access Switch,192.168.2.1/24,SG12345678
+server-01,DC-Mannheim,RACK-A01,1,Dell PowerEdge R740,Server,192.168.1.30/24,DLXXXXXX01
+server-02,DC-Mannheim,RACK-A01,3,Dell PowerEdge R740,Server,192.168.1.31/24,DLXXXXXX02
+server-03,DC-Mannheim,RACK-B01,1,HPE ProLiant DL380,Server,192.168.1.32/24,HPXXXXXX01
